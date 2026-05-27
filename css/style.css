@@ -1,0 +1,76 @@
+/* Custom Styles for Iglesia y Fundación Semillas de Oro */
+
+:root {
+  --primary-color: #d4af37; /* Gold color for 'Oro' */
+  --secondary-color: #2c3e50;
+  --bg-light: #f8f9fa;
+  --text-dark: #333;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--text-dark);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+}
+
+.navbar-brand {
+  font-weight: bold;
+  color: var(--primary-color) !important;
+}
+
+.nav-link {
+  font-weight: 500;
+}
+
+.nav-link:hover, .nav-link.active {
+  color: var(--primary-color) !important;
+}
+
+.hero-section {
+  background-color: var(--secondary-color);
+  color: white;
+  padding: 100px 0;
+  text-align: center;
+}
+
+.hero-section h1 {
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.hero-section .text-gold {
+  color: var(--primary-color);
+}
+
+.btn-gold {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+}
+
+.btn-gold:hover {
+  background-color: #b5952f;
+  color: white;
+}
+
+.footer {
+  background-color: var(--secondary-color);
+  color: white;
+  padding: 40px 0 20px;
+  margin-top: auto;
+}
+
+.footer a {
+  color: #adb5bd;
+  text-decoration: none;
+}
+
+.footer a:hover {
+  color: var(--primary-color);
+}

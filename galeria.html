@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galería | Iglesia y Fundación Semillas de Oro</title>
+    <meta name="description" content="Nuestra galería de imágenes.">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Semillas de Oro</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="quienes-somos.html">Quiénes somos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="servicios.html">Servicios/Cultos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="predicaciones.html">Predicaciones</a></li>
+                    <li class="nav-item"><a class="nav-link" href="testimonios.html">Testimonios</a></li>
+                    <li class="nav-item"><a class="nav-link text-warning" href="fundacion.html">Fundación</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="galeria.html">Galería</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <section class="py-5 bg-light">
+            <div class="container">
+                <h1 class="text-center mb-5">Galería de Imágenes</h1>
+                <p class="text-center text-muted mb-5">Un recorrido visual por nuestros servicios, eventos y labor social.</p>
+                
+                <div class="row" id="gallery-container">
+                    <!-- Las imágenes se cargarán aquí dinámicamente desde MongoDB -->
+                    <div class="col-12 text-center" id="loading-message">
+                        <div class="spinner-border text-gold" role="status">
+                            <span class="visually-hidden">Cargando...</span>
+                        </div>
+                        <p class="mt-2 text-muted">Conectando con MongoDB y cargando imágenes...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <h5>Semillas de Oro</h5>
+                    <p>Iglesia y Fundación comprometida con la comunidad.</p>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h5>Enlaces Rápidos</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="quienes-somos.html">Quiénes somos</a></li>
+                        <li><a href="predicaciones.html">Predicaciones</a></li>
+                        <li><a href="fundacion.html">Fundación</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h5>Contacto</h5>
+                    <p>Email: info@semillasdeoro.org<br>Teléfono: +123 456 7890</p>
+                    <div class="mt-2">
+                        <a href="#" class="me-2 text-white" style="text-decoration: underline;">Facebook</a>
+                        <a href="#" class="me-2 text-white" style="text-decoration: underline;">Instagram</a>
+                        <a href="#" class="text-white" style="text-decoration: underline;">YouTube</a>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-3 border-top pt-3">
+                <p class="mb-0">&copy; 2026 Iglesia y Fundación Semillas de Oro. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/api-config.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const container = document.getElementById('gallery-container');
+            const loading = document.getElementById('loading-message');
+            
+            try {
+                // Hacemos la petición a la API Node.js; si está desplegada fuera de Netlify se usa window.API_BASE.
+                const apiBase = window.API_BASE || location.origin;
+                const response = await fetch(`${apiBase}/api/images`);
+                const images = await response.json();
+                
+                loading.remove();
+                
+                if (images.length === 0) {
+                    container.innerHTML = '<div class="col-12 text-center"><div class="alert alert-info">Aún no hay imágenes en la galería. El administrador pronto subirá nuevo contenido.</div></div>';
+                    return;
+                }
+                
+                images.forEach(img => {
+                    const col = document.createElement('div');
+                    col.className = 'col-md-4 mb-4';
+                    const imgSrc = img.ruta_imagen && img.ruta_imagen.startsWith('http') ? img.ruta_imagen : `${apiBase}/${img.ruta_imagen}`;
+                    col.innerHTML = `
+                        <div class="card shadow-sm h-100 border-0">
+                            <img src="${imgSrc}" class="card-img-top" alt="${img.titulo}" style="height: 250px; object-fit: cover;">
+                            <div class="card-body">
+                                <h5 class="card-title text-center mb-0 text-secondary">${img.titulo}</h5>
+                            </div>
+                        </div>
+                    `;
+                    container.appendChild(col);
+                });
+            } catch (error) {
+                loading.innerHTML = '<div class="alert alert-danger">Error al cargar la galería. Asegúrate de que el servidor Node.js está corriendo.</div>';
+                console.error('Error al obtener imágenes:', error);
+            }
+        });
+    </script>
+</body>
+</html>
